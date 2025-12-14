@@ -1,0 +1,45 @@
+*,
+*::before,
+*::after {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+body,
+html {
+   height: 100vh;
+   width: 100%;
+}
+
+/* Ensure Barba containers can overlap during the transition */
+[data-barba="container"] {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100vh;
+   opacity: 1;
+   z-index: 10; /* Lower than the transition bars */
+   overflow-y: hidden;
+}
+
+/* Wrapper for the transition bars */
+.transition-bars-wrapper {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100vh;
+   z-index: 100; /* Highest to cover everything */
+   display: flex; /* To arrange the bars side-by-side */
+}
+
+/* Individual bar styling */
+.transition-bar {
+   width: 20%; /* 5 bars * 20% = 100% width */
+   height: 100vh;
+   background-color: #ff6f61; /* Stunning accent color! */
+   transform: translateY(-100%); /* Start them all off-screen (above) */
+   will-change: transform; /* Performance optimization */
+}
